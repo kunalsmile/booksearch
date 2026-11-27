@@ -1,89 +1,1634 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NLP Code Reference — scikit-learn style</title>
-<style>
-:root{
-  --blue:#3776ab;--blue-dark:#285b83;--ink:#262626;--muted:#666;
-  --line:#e5e7eb;--soft:#f6f8fa;--paper:#fff;--orange:#f4a340;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:10}
-.nav{width:min(1180px,94%);margin:auto;display:flex;align-items:center;gap:30px}
-.brand{font-size:22px;font-weight:750;color:var(--blue);letter-spacing:-.7px;text-decoration:none}
-.brand small{font-size:11px;color:#777;font-weight:500;display:block;line-height:1}
-.navlinks{display:flex;gap:23px;margin-left:auto;font-size:14px}
-.navlinks a{color:#444;text-decoration:none}.navlinks a:hover{color:var(--blue)}
-.hero{background:linear-gradient(115deg,#f4f8fc,#fff 68%);border-bottom:1px solid var(--line)}
-.hero-inner{width:min(1180px,94%);margin:auto;padding:46px 0 38px}
-.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.3px;color:var(--blue);font-weight:700}
-h1{font-size:38px;line-height:1.18;letter-spacing:-1.2px;margin:10px 0 12px;font-weight:700}
-.subtitle{max-width:760px;color:#555;font-size:17px;margin:0}
-.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.pill{border:1px solid #d7e2ed;background:#fff;border-radius:4px;padding:5px 10px;color:#4b6276;font-size:12px}
-.layout{width:min(1180px,94%);margin:34px auto;display:grid;grid-template-columns:245px minmax(0,1fr);gap:38px;align-items:start}
-.sidebar{position:sticky;top:92px;border-right:1px solid var(--line);padding:0 20px 20px 0;max-height:calc(100vh - 110px);overflow:auto}
-.sidebar h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#777;margin:0 0 12px}
-.sidebar a{display:block;text-decoration:none;color:#555;font-size:13px;padding:6px 9px;border-left:2px solid transparent}
-.sidebar a:hover{color:var(--blue);border-left-color:var(--blue);background:#f5f9fc}
-main{min-width:0}
-.notice{border-left:4px solid var(--orange);background:#fff8ed;padding:13px 16px;margin:0 0 26px;color:#5e5140;font-size:14px}
-.gist-shell{border:1px solid #d8e0e8;border-radius:5px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(30,60,90,.04)}
-.gist-head{padding:13px 17px;background:#f7f9fb;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
-.gist-head strong{font-size:14px;color:#3b5368}
-.gist-head a{font-size:12px;color:var(--blue);text-decoration:none}
-.gist-frame{width:100%;border:0;display:block;min-height:1500px;background:#fff}
-.gist-fallback{padding:24px;color:#555;font-size:14px}
-.gist-fallback code{background:#f3f5f7;padding:2px 5px;border-radius:3px}
-footer{border-top:1px solid var(--line);margin-top:50px;padding:25px 3%;text-align:center;color:#777;font-size:12px}
-@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:0 0 16px;display:grid;grid-template-columns:1fr 1fr}.sidebar h3{grid-column:1/-1}.navlinks{display:none}h1{font-size:30px}.gist-frame{min-height:1800px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Natural Language Processing & Model Reference — scikit-learn style documentation</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Scikit-Learn Documentation Theme Colors & Typography */
+    :root {
+      --sklearn-orange: #f89939;
+      --sklearn-blue: #1874cd;
+      --sklearn-dark-blue: #0b4c8c;
+      --sklearn-nav-bg: #f8f9fa;
+      --sklearn-border: #e1e4e8;
+      --sklearn-text: #2c3e50;
+      --sklearn-heading: #1e395b;
+      --sklearn-code-bg: #f8f9fa;
+      --sklearn-admonition-bg: #eef7fa;
+      --sklearn-admonition-border: #3388a5;
+      --sidebar-width: 280px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--sklearn-text);
+      background-color: #ffffff;
+    }
+
+    /* Top Navigation Bar */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      padding: 0 1.5rem;
+      background-color: #ffffff;
+      border-bottom: 2px solid var(--sklearn-orange);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--sklearn-heading);
+      text-decoration: none;
+    }
+
+    .navbar-brand span.highlight {
+      color: var(--sklearn-orange);
+    }
+
+    .navbar-nav {
+      display: flex;
+      list-style: none;
+      gap: 1.2rem;
+    }
+
+    .navbar-nav a {
+      color: #4a5568;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .navbar-nav a:hover, .navbar-nav a.active {
+      color: var(--sklearn-blue);
+    }
+
+    /* Layout: Sidebar + Main Content */
+    .container {
+      display: flex;
+      min-height: calc(100vh - 56px);
+    }
+
+    /* Sidebar Navigation */
+    aside.sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      background-color: var(--sklearn-nav-bg);
+      border-right: 1px solid var(--sklearn-border);
+      padding: 1.5rem 1rem;
+      position: sticky;
+      top: 56px;
+      height: calc(100vh - 56px);
+      overflow-y: auto;
+      font-size: 0.9rem;
+    }
+
+    .sidebar h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #718096;
+      margin-bottom: 0.75rem;
+      padding-left: 0.5rem;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .sidebar li {
+      margin-bottom: 0.35rem;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 0.35rem 0.6rem;
+      color: #3b4252;
+      text-decoration: none;
+      border-radius: 4px;
+      line-height: 1.4;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .sidebar a:hover {
+      background-color: #e2e8f0;
+      color: var(--sklearn-blue);
+    }
+
+    /* Main Content Area */
+    main.content {
+      flex: 1;
+      max-width: 980px;
+      padding: 2.5rem 3rem 5rem 3rem;
+      overflow-x: hidden;
+    }
+
+    /* Typography & Headers */
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--sklearn-heading);
+      font-weight: 600;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      margin-top: 0;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--sklearn-border);
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid #edf2f7;
+      margin-top: 2.5rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    ul, ol {
+      margin-bottom: 1rem;
+      padding-left: 1.6rem;
+    }
+
+    li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Scikit-Learn Style Code Blocks */
+    pre {
+      background-color: var(--sklearn-code-bg);
+      border: 1px solid var(--sklearn-border);
+      border-left: 4px solid var(--sklearn-orange);
+      border-radius: 4px;
+      padding: 1rem 1.2rem;
+      overflow-x: auto;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #24292e;
+      margin: 1.2rem 0;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.88em;
+      background-color: #f1f3f5;
+      padding: 0.15em 0.35em;
+      border-radius: 3px;
+      color: #c7254e;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+      border-radius: 0;
+    }
+
+    /* Admonition / Callout Box */
+    .admonition {
+      background-color: var(--sklearn-admonition-bg);
+      border-left: 4px solid var(--sklearn-admonition-border);
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .admonition-title {
+      font-weight: 700;
+      color: var(--sklearn-admonition-border);
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+      background-color: #ffffff;
+      border: 1px solid var(--sklearn-border);
+    }
+
+    table th {
+      background-color: #f1f5f9;
+      color: var(--sklearn-heading);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--sklearn-border);
+    }
+
+    table td {
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--sklearn-border);
+      vertical-align: top;
+    }
+
+    table tr:nth-child(even) td {
+      background-color: #fcfdfe;
+    }
+
+    /* Formula & Math Block */
+    .math-block {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1rem;
+      margin: 1.2rem 0;
+      text-align: center;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.15rem;
+      color: #1a202c;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--sklearn-border);
+      margin: 2.5rem 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: var(--sklearn-blue);
+      border-radius: 3px;
+      margin-right: 0.4rem;
+    }
+  </style>
 </head>
 <body>
-<header class="topbar">
-  <nav class="nav">
-    <a class="brand" href="#">scikit-learn <small>STYLE GUIDE</small></a>
-    <div class="navlinks">
-      <a href="#contents">Contents</a><a href="#source">Source files</a><a href="https://scikit-learn.org/stable/">Documentation</a>
-    </div>
-  </nav>
-</header>
-<section class="hero">
-  <div class="hero-inner">
-    <div class="eyebrow">Study notes · Natural Language Processing</div>
-    <h1>NLP Code Reference</h1>
-    <p class="subtitle">A consolidated reference of the code examples and notes in the original GitHub Gist, presented in a clean documentation layout.</p>
-    <div class="meta">
-      <span class="pill">5 Gist files</span><span class="pill">Python</span><span class="pill">NLP · Word2Vec · TF-IDF · LSTM · BERT</span>
-    </div>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <a href="#" class="navbar-brand">
+      <span class="highlight">scikit-learn</span> Docs
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="#" class="active">Documentation</a></li>
+      <li><a href="#">API</a></li>
+      <li><a href="#">Examples</a></li>
+      <li><a href="#">Community</a></li>
+      <li><a href="#">GitHub</a></li>
+    </ul>
+  </header>
+
+  <div class="container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <h4>Contents</h4>
+      <ul>
+        <li><a href="#section-1">1. Section 1: Preprocessing, Word2Vec & LSTM</a></li>
+        <li><a href="#section-3">2. Section 3: Reviews Pipeline & Naive Bayes</a></li>
+        <li><a href="#section-2">3. Section 2: Comprehensive Pipeline & Evaluation</a></li>
+        <li><a href="#theory-tfidf">4. What is TF-IDF?</a></li>
+        <li><a href="#theory-ner">5. Named Entity Recognition (NER)</a></li>
+        <li><a href="#theory-attention">6. Attention Mechanism & Transformer</a></li>
+        <li><a href="#theory-naive-bayes">7. Naive Bayes Classifier</a></li>
+        <li><a href="#theory-lstm-transformer">8. LSTM Drawbacks & Transformers</a></li>
+        <li><a href="#theory-zero-shot">9. Zero-Shot Learning</a></li>
+        <li><a href="#theory-nlp-llm">10. NLP, LLMs & RNN vs LSTM</a></li>
+        <li><a href="#theory-bert">11. BERT Pipeline</a></li>
+        <li><a href="#reference-code">12. Section B & C Code Reference</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+
+      <!-- Section 1 -->
+      <section id="section-1">
+        <h2>Section 1: Preprocessing, Embeddings & LSTM (text, sentiment)</h2>
+        <p>Text normalization and stemming using NLTK <code>PorterStemmer</code>:</p>
+        <pre><code>TEXT_COL="text"
+ps=PorterStemmer()
+df[TEXT_COL]=df[TEXT_COL].fillna('').astype(str) # Replace(NaN) cell with empty string
+df[TEXT_COL]=df[TEXT_COL].str.replace(r'\s+',' ',regex=True) # Normalize white spaces
+df[TEXT_COL]=df[TEXT_COL].str.replace(r'\d+',' ', regex=True) # Remove digits
+df[TEXT_COL]=df[TEXT_COL].str.replace(r'[^\w\s]', ' ', regex=True) # his strips out periods, commas, exclamation marks, and symbols.
+df[TEXT_COL]=df[TEXT_COL].apply(
+    lambda text:' '.join(ps.stem(word) for word in text.split()))
+print(df[TEXT_COL].head())</code></pre>
+
+        <p>Training Word2Vec models (Skip-Gram and CBOW) and querying similar words:</p>
+        <pre><code>from gensim.models import Word2Vec
+sentences=[text.split() for text in df[TEXT_COL] if text.strip()] #Tokenizing the Text Data
+sg_model = Word2Vec(
+    sentences=sentences,
+    vector_size=100,
+    window=5,
+    min_count=1,
+    sg=1,
+    workers=4,
+    epochs=10
+ )
+print("Skip-Gram vector for covid(if present):")
+if"covid" in sg_model.wv:
+    print(sg_model.wv["covid"])
+else:
+    print("'covid' is not present in the trained vocabulary.")
+
+
+cbow_model=Word2Vec(sentences=sentences, vector_size=100,window=5, min_count=1,sg=0,workers=4,epochs=10)
+print("Skip-Gram vector for covid(if present):")
+if"covid" in sg_model.wv:
+    print(sg_model.wv["covid"])
+else:
+    print("'covid' is not present in the trained vocabulary.")
+
+
+print("Skip-Gram:",sg_model.wv.most_similar('covid',topn=5))
+
+print("CBOW:",cbow_model.wv.most_similar('covid',topn=5))</code></pre>
+
+        <p>Numerical feature extraction using CountVectorizer and TfidfVectorizer:</p>
+        <pre><code>from sklearn.feature_extraction.text import CountVectorizer
+cv = CountVectorizer()
+X_count = cv.fit_transform(df[TEXT_COL].fillna('')) # Pass only cleaned text columns .Learns vocabulary and converts text into numbers.
+
+print("Vocabulary:", cv.get_feature_names_out())
+print("Count matrix:\n", X_count.toarray())
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+tfidf_vectorizer = TfidfVectorizer()
+X_tfidf = tfidf_vectorizer.fit_transform((df[TEXT_COL].fillna('')))
+
+print("Vocabulary:", tfidf_vectorizer.get_feature_names_out())
+print("TF-IDF matrix:\n", X_tfidf.toarray())</code></pre>
+
+        <p>Building a multiclass LSTM model with Keras initialized with Word2Vec Skip-Gram embeddings:</p>
+        <pre><code>import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
+from tensorflow.keras.preprocessing.text import Tokenizer
+from tensorflow.keras.preprocessing.sequence import pad_sequences
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Embedding, LSTM, Dense
+
+TEXT_COL = "text"
+LABEL_COL = "sentiment"  # Change if your target column has another name
+
+# Step 1: Prepare text and encode class labels
+X_text = df[TEXT_COL].fillna("").astype(str)
+le = LabelEncoder()
+y = le.fit_transform(df[LABEL_COL].fillna(""))
+
+# Step 2: Tokenize text and convert words to integer sequences
+tokenizer = Tokenizer()
+tokenizer.fit_on_texts(X_text)
+sequences = tokenizer.texts_to_sequences(X_text)
+
+# Step 3: Pad sequences to make them equal length
+max_len = max(1, max(len(seq) for seq in sequences))
+X_pad = pad_sequences(sequences, maxlen=max_len)
+
+# Step 4: Build embedding matrix from Skip-Gram Word2Vec vectors
+vocab_size = len(tokenizer.word_index) + 1
+embedding_dim = sg_model.vector_size
+embedding_matrix = np.zeros((vocab_size, embedding_dim))
+
+for word, index in tokenizer.word_index.items():
+    if word in sg_model.wv:
+        embedding_matrix[index] = sg_model.wv[word]
+
+# Step 5: Split into training and testing data
+X_train, X_test, y_train, y_test = train_test_split(
+    X_pad, y, test_size=0.2, random_state=42, stratify=y
+)
+
+# Step 6: Define the multiclass LSTM model
+num_classes = len(label_encoder.classes_)
+
+model = Sequential([
+    Embedding(
+        input_dim=vocab_size,
+        output_dim=embedding_dim,
+        weights=[embedding_matrix],
+        trainable=False
+    ),
+    LSTM(64),
+    Dense(32, activation="relu"),
+    Dense(num_classes, activation="softmax")
+])
+
+# Step 7: Compile the model
+model.compile(
+    optimizer="adam",
+    loss="sparse_categorical_crossentropy",
+    metrics=["accuracy"]
+)
+
+# Step 8: Train the model
+history = model.fit(
+    X_train, y_train,
+    epochs=5,
+    batch_size=32,
+    validation_split=0.2
+)
+
+# Step 9: Display model architecture
+model.summary()
+
+# Step 10: Evaluate test accuracy
+loss, accuracy = model.evaluate(X_test, y_test)
+print("Test Accuracy:", accuracy)</code></pre>
+      </section>
+
+      <hr>
+
+      <!-- Section 3 -->
+      <section id="section-3">
+        <h2>Section 3: Reviews Pipeline, TF-IDF, Naive Bayes & LSTM</h2>
+        <pre><code>import pandas as pd
+
+df = pd.read_csv("reviews.csv")
+print(df.head())
+
+df = df.drop_duplicates(subset=["review"]).copy()
+print("Dataset shape after removing duplicates:", df.shape)
+
+import re
+import nltk
+from nltk.corpus import stopwords
+
+nltk.download("stopwords")
+stop_words = set(stopwords.words("english"))
+
+def clean_text(text):
+    text = str(text).lower()
+    text = re.sub(r"[^a-z0-9\s]", "", text)  # remove punctuation
+    text = " ".join(word for word in text.split() if word not in stop_words)
+    return text
+
+df["cleaned_review"] = df["review"].apply(clean_text)
+print(df[["review", "cleaned_review"]].head())
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+tfidf = TfidfVectorizer()
+X = tfidf.fit_transform(df["cleaned_review"])
+
+print("TF-IDF conversion completed.")
+
+
+print("TF-IDF vocabulary:")
+print(tfidf.get_feature_names_out())
+
+from sklearn.model_selection import train_test_split
+
+# Encode text labels as numbers if required
+y = df["sentiment"]
+if y.dtype == "object":
+    from sklearn.preprocessing import LabelEncoder
+    label_encoder = LabelEncoder()
+    y = label_encoder.fit_transform(y)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+print("Training rows:", X_train.shape[0])
+print("Testing rows:", X_test.shape[0])
+
+from sklearn.naive_bayes import MultinomialNB
+
+nb_model = MultinomialNB()
+nb_model.fit(X_train, y_train)
+
+print("Naive Bayes model trained.")
+
+from sklearn.metrics import accuracy_score
+
+y_pred = nb_model.predict(X_test)
+print("Naive Bayes Test Accuracy:", accuracy_score(y_test, y_pred))
+
+
+from tensorflow.keras.preprocessing.text import Tokenizer
+from tensorflow.keras.preprocessing.sequence import pad_sequences
+
+tokenizer = Tokenizer()
+tokenizer.fit_on_texts(df["cleaned_review"])
+
+sequences = tokenizer.texts_to_sequences(df["cleaned_review"])
+X_pad = pad_sequences(sequences, padding="post")
+
+print("Padded sequence shape:", X_pad.shape)
+
+
+
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Embedding, LSTM, Dense
+
+lstm_model = Sequential([
+    Embedding(input_dim=len(tokenizer.word_index) + 1, output_dim=64),
+    LSTM(64),
+    Dense(1, activation="sigmoid")
+])
+
+lstm_model.compile(
+    optimizer="adam",
+    loss="binary_crossentropy",
+    metrics=["accuracy"]
+)
+
+lstm_model.summary()
+
+
+X_train_seq, X_test_seq, y_train_seq, y_test_seq = train_test_split(
+    X_pad, y, test_size=0.2, random_state=42, stratify=y
+)
+
+lstm_model.fit(
+    X_train_seq, y_train_seq,
+    epochs=5,
+    batch_size=32,
+    validation_split=0.1
+)
+
+loss, accuracy = lstm_model.evaluate(X_test_seq, y_test_seq)
+print("LSTM Test Accuracy:", accuracy)</code></pre>
+      </section>
+
+      <hr>
+
+      <!-- Section 2 -->
+      <section id="section-2">
+        <h2>Section 2: Comprehensive Pipeline, Embeddings & LSTM with Evaluation</h2>
+        <pre><code># Load the dataset
+df = pd.read_csv(DATA_PATH)
+
+print("Dataset shape:", df.shape)
+print("Columns:", df.columns.tolist())
+display(df.head())
+
+if TEXT_COLUMN not in df.columns:
+    raise ValueError(f"Text column '{TEXT_COLUMN}' was not found. Available columns: {df.columns.tolist()}")
+    
+    
+def clean_text(text):
+    text = str(text).lower()
+
+    # 1. Remove accented characters
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
+
+    # 2. Remove digits
+    text = re.sub(r"\d+", "", text)
+
+    # 3. Remove punctuation and special characters
+    text = re.sub(r"[^a-zA-Z\s]", " ", text)
+
+    # 4. Remove stopwords
+    text = " ".join(word for word in text.split() if word not in stop_words)
+
+    # 5. Eliminate multiple spaces
+    text = re.sub(r"\s+", " ", text).strip()
+
+    return text
+
+# Save cleaned text in a new column
+df["Clean_Text"] = df[TEXT_COLUMN].fillna("").apply(clean_text)
+
+display(df[[TEXT_COLUMN, "Clean_Text"]].head())
+print("Pre-processing completed.")
+
+
+# Combine all cleaned text and split into words
+all_words = " ".join(df["Clean_Text"].fillna("")).split()
+
+# Count word frequencies and display the top five
+word_freq = Counter(all_words)
+top5_words = word_freq.most_common(5)
+
+print("Top 5 most frequent words:")
+for word, count in top5_words:
+    print(word, ":", count)
+    
+    
+# Tokenize each cleaned text row
+sentences = df["Clean_Text"].fillna("").apply(str.split).tolist()
+sentences = [words for words in sentences if words]  # remove empty sentences
+
+# Train Skip-Gram model: sg=1
+sg_model = Word2Vec(
+    sentences=sentences,
+    vector_size=100,
+    window=5,
+    min_count=1,
+    workers=4,
+    sg=1,
+    epochs=10,
+    seed=42
+)
+
+# Fetch top five similar words
+if "food" in sg_model.wv:
+    print(sg_model.wv.most_similar("food", topn=5))
+else:
+    print("'food' is not present in the trained vocabulary.")
+    
+# Tokenize each cleaned text row
+sentences = df["Clean_Text"].fillna("").apply(str.split).tolist()
+sentences = [words for words in sentences if words]  # remove empty sentences
+
+# Train Skip-Gram model: sg=1
+sg_model = Word2Vec(
+    sentences=sentences,
+    vector_size=100,
+    window=5,
+    min_count=1,
+    workers=4,
+    sg=1,
+    epochs=10,
+    seed=42
+)
+
+# Fetch top five similar words
+if "food" in sg_model.wv:
+    print(sg_model.wv.most_similar("food", topn=5))
+else:
+    print("'food' is not present in the trained vocabulary.")
+    
+from sklearn.feature_extraction.text import CountVectorizer
+
+count_vectorizer = CountVectorizer()
+X_count = count_vectorizer.fit_transform(df["Clean_Text"].fillna(""))
+
+print("Vocabulary:")
+print(count_vectorizer.get_feature_names_out())
+
+print("\nDocument-term matrix:")
+print(X_count.toarray())
+
+print("Matrix shape:", X_count.shape)
+
+
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+tfidf_vectorizer = TfidfVectorizer()
+X_tfidf = tfidf_vectorizer.fit_transform(df["Clean_Text"].fillna(""))
+
+print("Vocabulary:")
+print(tfidf_vectorizer.get_feature_names_out())
+
+print("\nTF-IDF matrix:")
+print(X_tfidf.toarray())
+
+print("Matrix shape:", X_tfidf.shape)
+
+
+# Check target column
+print("Available columns:", df.columns.tolist())
+print("Configured target:", TARGET_COLUMN)
+
+if TARGET_COLUMN not in df.columns:
+    raise ValueError(
+        f"Target column '{TARGET_COLUMN}' not found. "
+        "Set TARGET_COLUMN to the actual class/label column in your dataset."
+    )
+
+# Keep rows with a non-empty text and a known target label
+data = df[["Clean_Text", TARGET_COLUMN]].dropna().copy()
+data = data[data["Clean_Text"].str.strip() != ""]
+
+X = data["Clean_Text"].astype(str)
+y_raw = data[TARGET_COLUMN]
+
+# Encode class labels as integers
+label_encoder = LabelEncoder()
+y = label_encoder.fit_transform(y_raw)
+
+n_classes = len(label_encoder.classes_)
+print("Classes:", list(label_encoder.classes_))
+print("Number of classes:", n_classes)
+
+if n_classes < 2:
+    raise ValueError("Multiclass classification needs at least two target classes.")
+
+# Split into training and testing sets
+X_train_text, X_test_text, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+# Convert words to integer sequences
+from tensorflow.keras.preprocessing.text import Tokenizer
+from tensorflow.keras.preprocessing.sequence import pad_sequences
+
+vocab_size = 10000
+max_length = 100
+
+tokenizer = Tokenizer(num_words=vocab_size, oov_token="<OOV>")
+tokenizer.fit_on_texts(X_train_text)
+
+X_train_seq = tokenizer.texts_to_sequences(X_train_text)
+X_test_seq = tokenizer.texts_to_sequences(X_test_text)
+
+# Make all sequences the same length
+X_train_pad = pad_sequences(X_train_seq, maxlen=max_length, padding="post", truncating="post")
+X_test_pad = pad_sequences(X_test_seq, maxlen=max_length, padding="post", truncating="post")
+
+print("Training shape:", X_train_pad.shape)
+print("Testing shape:", X_test_pad.shape)
+
+
+# Build the LSTM model
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Embedding, LSTM, Dropout, Dense
+
+model = Sequential([
+    Embedding(input_dim=vocab_size, output_dim=128, input_length=max_length),
+    LSTM(64),
+    Dropout(0.5),
+    Dense(64, activation="relu"),
+    Dense(n_classes, activation="softmax")
+])
+
+# Compile the model
+model.compile(
+    optimizer="adam",
+    loss="sparse_categorical_crossentropy",
+    metrics=["accuracy"]
+)
+
+model.summary()
+
+
+# Train the model
+history = model.fit(
+    X_train_pad,
+    y_train,
+    epochs=5,
+    batch_size=32,
+    validation_split=0.2,
+    verbose=1
+)
+
+
+# Evaluate on the held-out test data
+test_loss, test_accuracy = model.evaluate(X_test_pad, y_test, verbose=0)
+
+print("Test Loss:", test_loss)
+print("Test Accuracy:", test_accuracy)
+
+
+# Predict class probabilities and convert to class IDs
+y_prob = model.predict(X_test_pad, verbose=0)
+y_pred = np.argmax(y_prob, axis=1)
+
+# Calculate accuracy
+acc = accuracy_score(y_test, y_pred)
+print("Accuracy:", acc)
+
+# Generate and display confusion matrix
+cm = confusion_matrix(y_test, y_pred)
+
+plt.figure(figsize=(7, 5))
+sns.heatmap(
+    cm,
+    annot=True,
+    fmt="d",
+    cmap="Blues",
+    xticklabels=label_encoder.classes_,
+    yticklabels=label_encoder.classes_
+)
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+plt.title("Confusion Matrix")
+plt.tight_layout()
+plt.show()
+
+# Optional detailed class-wise report
+print(classification_report(
+    y_test,
+    y_pred,
+    target_names=[str(c) for c in label_encoder.classes_],
+    zero_division=0
+))</code></pre>
+      </section>
+
+      <hr>
+
+      <!-- Theory: TF-IDF -->
+      <section id="theory-tfidf">
+        <h2>What is TF-IDF?</h2>
+        <p>Term Frequency-Inverse Document Frequency (TF-IDF) is a statistical technique used in natural language processing (NLP) and information retrieval to measure how important a word is to a document within a collection or corpus of documents.</p>
+        <p>It is widely used for search engine ranking, text mining, and information retrieval. The core intuition is simple:</p>
+        <ul>
+          <li><strong>TF (Term Frequency):</strong> Words that appear frequently in a document are highly important for that document's topic.</li>
+          <li><strong>IDF (Inverse Document Frequency):</strong> Words that appear frequently across all documents in a collection (like "the", "is", "of") carry less unique information and should be penalized.</li>
+        </ul>
+        <p>By multiplying these two metrics, TF-IDF highlights words that are frequent in a specific document but relatively rare across the rest of the corpus, making them excellent "keywords" or features for machine learning.</p>
+
+        <h3>🧮 How TF-IDF Weights are Computed</h3>
+        <p>The TF-IDF weight for a term <em>t</em> in a document <em>d</em> within a corpus <em>D</em> is computed as:</p>
+        <div class="math-block">
+          TF-IDF(t, d, D) = TF(t, d) × IDF(t, D)
+        </div>
+
+        <h4>1. Term Frequency (TF)</h4>
+        <p>This measures how frequently a term occurs in a document. There are several ways to calculate TF:</p>
+        <ul>
+          <li><strong>Binary:</strong> 1 if the word is present, 0 if absent.</li>
+          <li><strong>Raw Count (Term Count):</strong> The simple count of the word in the document.</li>
+          <li><strong>Term Frequency (Normalized):</strong> To prevent bias toward longer documents, we divide the raw count by the total number of words in that document:
+            <div class="math-block">TF(t, d) = (Count of t in d) / (Total number of words in d)</div>
+          </li>
+          <li><strong>Logarithmic Scale:</strong> log(1 + Count(t, d)) (often used to dampen the effect of very frequent terms).</li>
+        </ul>
+        <p>We will use the Normalized Term Frequency for our example.</p>
+
+        <h4>2. Inverse Document Frequency (IDF)</h4>
+        <p>This measures how much information the term provides across the entire corpus. If a word is highly common across all documents, its IDF approaches 0.</p>
+        <div class="math-block">
+          IDF(t, D) = log( N / (|{d ∈ D : t ∈ d}|) )
+        </div>
+        <p>Where:</p>
+        <ul>
+          <li><em>N</em> is the total number of documents in the corpus (|D|).</li>
+          <li>|{d ∈ D : t ∈ d}| is the number of documents where the term <em>t</em> appears. If the term is not in the corpus, this leads to a division-by-zero. To resolve this, a smoothed version is often used: <code>log(1 + N / (1 + Count))</code>.</li>
+        </ul>
+        <p>We will use the standard formula with the natural logarithm (ln) for our example.</p>
+
+        <h3>📝 Step-by-Step Illustrative Example</h3>
+        <p>Let's assume we have a tiny corpus of 3 documents (N = 3):</p>
+        <ul>
+          <li><strong>Document 1 (D1):</strong> "health insurance plans" (3 words)</li>
+          <li><strong>Document 2 (D2):</strong> "clinical software systems" (3 words)</li>
+          <li><strong>Document 3 (D3):</strong> "health clinical software" (3 words)</li>
+        </ul>
+        <p>We want to calculate the TF-IDF weights for two specific terms: <em>"health"</em> and <em>"systems"</em> in Document 1 and Document 2.</p>
+
+        <h4>Step 1: Calculate Term Frequency (TF)</h4>
+        <p>Let's calculate the normalized TF for our target terms across the documents:</p>
+        <p>For the term "health":</p>
+        <ul>
+          <li>TF("health", D1) = 1/3 ≈ 0.333</li>
+          <li>TF("health", D2) = 0/3 = 0</li>
+          <li>TF("health", D3) = 1/3 ≈ 0.333</li>
+        </ul>
+        <p>For the term "systems":</p>
+        <ul>
+          <li>TF("systems", D1) = 0/3 = 0</li>
+          <li>TF("systems", D2) = 1/3 ≈ 0.333</li>
+          <li>TF("systems", D3) = 0/3 = 0</li>
+        </ul>
+
+        <h4>Step 2: Calculate Inverse Document Frequency (IDF)</h4>
+        <p>Now, we calculate the IDF for each term based on our entire 3-document corpus (N=3).</p>
+        <p>For the term "health":</p>
+        <ul>
+          <li>It appears in 2 documents (D1 and D3).</li>
+          <li>IDF("health") = ln(3/2) = ln(1.5) ≈ 0.405</li>
+        </ul>
+        <p>For the term "systems":</p>
+        <ul>
+          <li>It appears in only 1 document (D2).</li>
+          <li>IDF("systems") = ln(3/1) = ln(3) ≈ 1.099</li>
+        </ul>
+        <p><em>Notice that "systems" has a much higher IDF weight because it is rarer and thus more uniquely descriptive of the document it appears in.</em></p>
+
+        <h4>Step 3: Compute the Final TF-IDF Weights</h4>
+        <p>We multiply the TF and IDF values to get our final weights:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>Term</th>
+              <th>TF</th>
+              <th>IDF</th>
+              <th>TF-IDF Weight</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>D1</td>
+              <td>health</td>
+              <td>0.333</td>
+              <td>0.405</td>
+              <td>0.333 × 0.405 ≈ 0.135</td>
+            </tr>
+            <tr>
+              <td>D1</td>
+              <td>systems</td>
+              <td>0</td>
+              <td>1.099</td>
+              <td>0 × 1.099 = 0</td>
+            </tr>
+            <tr>
+              <td>D2</td>
+              <td>health</td>
+              <td>0</td>
+              <td>0.405</td>
+              <td>0 × 0.405 = 0</td>
+            </tr>
+            <tr>
+              <td>D2</td>
+              <td>systems</td>
+              <td>0.333</td>
+              <td>1.099</td>
+              <td>0.333 × 1.099 ≈ 0.366</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>🔍 Key Insights from the Results</h3>
+        <ul>
+          <li><strong>High Discriminative Power:</strong> The term "systems" in Document 2 gets a significantly higher TF-IDF score (0.366) than "health" in Document 1 (0.135). This is because "systems" is a rarer word across the corpus, making it a stronger keyword for distinguishing Document 2 from other documents.</li>
+          <li><strong>Contextual Zero-Out:</strong> If a word does not appear in a document (like "systems" in D1), its TF is 0, resulting in a TF-IDF weight of 0, even if the word is highly unique across the corpus.</li>
+        </ul>
+      </section>
+
+      <hr>
+
+      <!-- Theory: NER -->
+      <section id="theory-ner">
+        <h2>Named Entity Recognition (NER)</h2>
+        <p>Named Entity Recognition (NER) is an NLP technique used to identify and classify important information in text into predefined categories.</p>
+
+        <p><strong>Common entity categories:</strong></p>
+        <table>
+          <thead>
+            <tr>
+              <th>Entity</th>
+              <th>Meaning</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>PERSON</td>
+              <td>Person's name</td>
+              <td>Rahul</td>
+            </tr>
+            <tr>
+              <td>LOCATION</td>
+              <td>Place</td>
+              <td>Bengaluru</td>
+            </tr>
+            <tr>
+              <td>ORGANIZATION</td>
+              <td>Company</td>
+              <td>Google</td>
+            </tr>
+            <tr>
+              <td>DATE</td>
+              <td>Date</td>
+              <td>23 November 2026</td>
+            </tr>
+            <tr>
+              <td>MONEY</td>
+              <td>Currency</td>
+              <td>₹50,000</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p><strong>Example:</strong></p>
+        <p>Sentence: <em>"Rahul works at Google in Bengaluru."</em></p>
+        <p>NER identifies:</p>
+        <ul>
+          <li>Rahul → PERSON</li>
+          <li>Google → ORGANIZATION</li>
+          <li>Bengaluru → LOCATION</li>
+        </ul>
+
+        <p><strong>Importance of NER:</strong></p>
+        <ol>
+          <li>Information extraction from documents.</li>
+          <li>Identifying people, organizations and locations.</li>
+          <li>Improving search engine results.</li>
+          <li>Useful in chatbots and question-answering systems.</li>
+          <li>Helps in analyzing news and social media.</li>
+        </ol>
+        <p><strong>Conclusion:</strong> NER helps computers understand important entities in human language and extract meaningful information.</p>
+      </section>
+
+      <hr>
+
+      <!-- Theory: Attention -->
+      <section id="theory-attention">
+        <h2>The Attention Mechanism</h2>
+        <p>The attention mechanism is an important component of Transformer architecture. It helps the model focus on relevant words in a sentence while understanding their relationships.</p>
+        <p>For example: <em>"The animal did not cross the road because it was tired."</em></p>
+        <p>The attention mechanism helps understand that "it" refers to "animal".</p>
+
+        <h3>Working of Attention:</h3>
+        <p>Attention uses three important components:</p>
+        <ol>
+          <li><strong>Query (Q):</strong> What information is required?</li>
+          <li><strong>Key (K):</strong> What information is available?</li>
+          <li><strong>Value (V):</strong> Actual information to be retrieved.</li>
+        </ol>
+
+        <p>Scaled Dot-Product Attention is calculated as:</p>
+        <div class="math-block">
+          Attention(Q, K, V) = softmax( (Q K<sup>T</sup>) / &radic;(d<sub>k</sub>) ) V
+        </div>
+
+        <h3>Significance:</h3>
+        <ol>
+          <li>Captures relationships between words.</li>
+          <li>Understands long-distance dependencies.</li>
+          <li>Processes words in parallel.</li>
+          <li>Improves contextual understanding.</li>
+          <li>Helps models understand the meaning of words based on context.</li>
+        </ol>
+        <p><strong>Conclusion:</strong> Attention allows Transformers to focus on the most relevant words, improving language understanding and translation.</p>
+      </section>
+
+      <hr>
+
+      <!-- Theory: Naive Bayes -->
+      <section id="theory-naive-bayes">
+        <h2>Naive Bayes</h2>
+        <p>Naive Bayes is a supervised machine learning algorithm based on Bayes' theorem. It is used to classify text into categories such as Positive, Negative or Neutral.</p>
+
+        <h3>Bayes' Theorem:</h3>
+        <div class="math-block">
+          P(C|X) = [ P(X|C) · P(C) ] / P(X)
+        </div>
+        <p>Where:</p>
+        <ul>
+          <li>P(C|X) = Probability of class given text.</li>
+          <li>P(X|C) = Probability of text given class.</li>
+          <li>P(C) = Prior probability of class.</li>
+          <li>P(X) = Probability of text.</li>
+        </ul>
+
+        <h3>Working:</h3>
+        <ol>
+          <li>Collect labelled text data.</li>
+          <li>Calculate prior probabilities of sentiment classes.</li>
+          <li>Calculate word probabilities for each class.</li>
+          <li>Calculate the probability of a new sentence.</li>
+          <li>Assign the class with the highest probability.</li>
+        </ol>
+
+        <p><strong>Example:</strong></p>
+        <p>Training data:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Sentence</th>
+              <th>Sentiment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>I love this movie</td><td>Positive</td></tr>
+            <tr><td>This movie is great</td><td>Positive</td></tr>
+            <tr><td>I hate this movie</td><td>Negative</td></tr>
+            <tr><td>Movie is very bad</td><td>Negative</td></tr>
+          </tbody>
+        </table>
+
+        <p>New sentence: <em>"I love this movie"</em>.</p>
+        <p>Naive Bayes calculates the probability of Positive and Negative sentiment. Since the Positive probability is higher, the sentence is classified as Positive.</p>
+
+        <h3>Advantages:</h3>
+        <ul>
+          <li>Simple and fast.</li>
+          <li>Works well with text data.</li>
+          <li>Requires less training data.</li>
+          <li>Useful for spam detection and sentiment analysis.</li>
+        </ul>
+        <p><strong>Conclusion:</strong> Naive Bayes predicts sentiment by calculating the probability of a sentence belonging to different sentiment classes.</p>
+      </section>
+
+      <hr>
+
+      <!-- Theory: LSTM Drawbacks & Transformers -->
+      <section id="theory-lstm-transformer">
+        <h2>LSTM & Transformers</h2>
+        <p>LSTM (Long Short-Term Memory) is a type of Recurrent Neural Network (RNN) used to learn long-term dependencies in sequential data.</p>
+
+        <h3>Drawbacks:</h3>
+        <ol>
+          <li><strong>Computationally expensive:</strong> LSTM has multiple gates, making calculations complex.</li>
+          <li><strong>Slow training:</strong> Processes sequences step by step, limiting parallel processing.</li>
+          <li><strong>High memory usage:</strong> Stores cell states and hidden states.</li>
+          <li><strong>Complex architecture:</strong> Contains input, forget and output gates.</li>
+          <li><strong>Still struggles with very long sequences:</strong> Although it handles long-term dependencies better than basic RNN, it may still lose information over extremely long sequences.</li>
+        </ol>
+        <p><strong>Conclusion:</strong> LSTM is useful for sequential data but Transformers are often preferred for long sequences because they support parallel processing and attention mechanisms.</p>
+
+        <h3>Transformer Architecture</h3>
+        <p>A Transformer is a deep learning architecture used in NLP. It uses attention mechanisms instead of recurrent connections to process text.</p>
+        <p><strong>Main components:</strong></p>
+        <ol>
+          <li>Input Embedding – converts words into numerical vectors.</li>
+          <li>Positional Encoding – provides information about word positions.</li>
+          <li>Encoder – extracts contextual information.</li>
+          <li>Decoder – generates the output sequence.</li>
+          <li>Multi-Head Attention – focuses on different relationships between words.</li>
+          <li>Feed Forward Network – processes attention outputs.</li>
+        </ol>
+
+        <h3>2. Attention Mechanism (4 Marks)</h3>
+        <p>Attention helps a model identify important words in a sentence while processing a particular word.</p>
+        <p>It uses three vectors:</p>
+        <ul>
+          <li>Query (Q): What information are we looking for?</li>
+          <li>Key (K): What information is available?</li>
+          <li>Value (V): Actual information to retrieve.</li>
+        </ul>
+        <p>Scaled Dot-Product Attention formula:</p>
+        <div class="math-block">
+          Attention(Q, K, V) = softmax( (Q K<sup>T</sup>) / &radic;(d<sub>k</sub>) ) V
+        </div>
+        <p><strong>Steps:</strong></p>
+        <ol>
+          <li>Calculate similarity between Query and Keys.</li>
+          <li>Divide scores by square root of key dimension.</li>
+          <li>Apply Softmax to obtain attention weights.</li>
+          <li>Multiply weights with Values.</li>
+          <li>Generate the final attention output.</li>
+        </ol>
+        <p><em>Example:</em> In the sentence "The animal did not cross the road because it was tired", attention helps identify that "it" refers to "animal".</p>
+      </section>
+
+      <hr>
+
+      <!-- Theory: Zero-Shot Learning -->
+      <section id="theory-zero-shot">
+        <h2>Zero-Shot Learning</h2>
+        <p>Zero-shot learning is a machine learning technique in which a model performs a task or predicts a class without receiving any labelled training examples for that particular class.</p>
+        <p><strong>Example:</strong> A model trained to recognize cats and dogs can identify a horse using its learned semantic knowledge, even if it has never been trained on horse images.</p>
+        <h3>Advantages:</h3>
+        <ol>
+          <li>Does not require labelled examples for every class.</li>
+          <li>Saves time and training cost.</li>
+          <li>Can generalize to unseen classes.</li>
+        </ol>
+      </section>
+
+      <hr>
+
+      <!-- Theory: NLP, LLMs, RNN vs LSTM -->
+      <section id="theory-nlp-llm">
+        <h2>SQP03: Natural Language Processing (NLP)</h2>
+        <p>Natural Language Processing (NLP) is a branch of Artificial Intelligence (AI) that enables computers to understand, interpret, process, and generate human languages such as English, Hindi, etc.</p>
+
+        <h3>Four real-world applications:</h3>
+        <ol>
+          <li><strong>Chatbots:</strong> Used in customer support and virtual assistants.</li>
+          <li><strong>Sentiment Analysis:</strong> Identifies positive, negative, or neutral opinions from reviews.</li>
+          <li><strong>Machine Translation:</strong> Translates text from one language to another using Google Translate.</li>
+          <li><strong>Spam Detection:</strong> Identifies and filters unwanted emails.</li>
+        </ol>
+
+        <h3>Large Language Models (LLMs)</h3>
+        <p>Large Language Models (LLMs) are AI models trained on large amounts of text data to understand and generate human-like language.</p>
+        <p><strong>Examples:</strong> GPT, Gemini, Llama.</p>
+        <p><strong>Four limitations:</strong></p>
+        <ol>
+          <li><strong>Hallucination:</strong> May generate incorrect or imaginary information.</li>
+          <li><strong>Bias:</strong> May produce biased results based on training data.</li>
+          <li><strong>High Computational Cost:</strong> Requires powerful hardware and resources.</li>
+          <li><strong>Lack of Real Understanding:</strong> May generate responses without genuine human-like understanding</li>
+        </ol>
+
+        <h3>1. RNN (Recurrent Neural Network)</h3>
+        <ul>
+          <li>RNN is a neural network used to process sequential data.</li>
+          <li>It maintains a hidden state to remember previous information.</li>
+          <li>It uses the previous hidden state and current input to generate the next hidden state.</li>
+        </ul>
+        <p><strong>RNN drawbacks:</strong></p>
+        <ol>
+          <li>Vanishing gradient problem.</li>
+          <li>Difficulty remembering long-term dependencies.</li>
+          <li>Performance decreases for long sequences.</li>
+        </ol>
+
+        <h3>2. LSTM (Long Short-Term Memory)</h3>
+        <p>LSTM is an improved version of RNN that can remember long-term information.</p>
+        <p>It uses three gates:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Gate</th>
+              <th>Function</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Forget Gate</td><td>Removes unnecessary information</td></tr>
+            <tr><td>Input Gate</td><td>Adds new information</td></tr>
+            <tr><td>Output Gate</td><td>Produces the output</td></tr>
+          </tbody>
+        </table>
+        <p><strong>How LSTM overcomes RNN drawbacks:</strong></p>
+        <ul>
+          <li>Uses memory cells to store information.</li>
+          <li>Gates control what information to remember or forget.</li>
+          <li>Reduces the vanishing gradient problem.</li>
+          <li>Handles long-term dependencies better than basic RNN.</li>
+        </ul>
+      </section>
+
+      <hr>
+
+      <!-- Theory: BERT -->
+      <section id="theory-bert">
+        <h2>BERT (Bidirectional Encoder Representations from Transformers)</h2>
+        <p>BERT is a pre-trained language model developed by Google. It is used in NLP tasks such as sentiment analysis, text classification and question answering.</p>
+        <p>BERT understands the meaning of words by considering both left and right context in a sentence.</p>
+
+        <h3>1. Processing Pipeline of BERT</h3>
+        <ol>
+          <li><strong>Input Text:</strong> "The movie was excellent"</li>
+          <li><strong>Tokenization:</strong> [CLS] The movie was excellent [SEP]</li>
+          <li><strong>Contextual Embeddings:</strong> BERT Transformer Encoder understands word context</li>
+          <li><strong>Classification Layer:</strong> Dense layer + Softmax</li>
+          <li><strong>Sentiment Prediction:</strong> Positive / Negative / Neutral</li>
+        </ol>
+
+        <h3>2. Explanation of Each Step</h3>
+        <p><strong>Step 1: Input Text:</strong> The user provides a sentence for sentiment analysis (e.g., "The movie was excellent.").</p>
+        <p><strong>Step 2: Tokenization:</strong></p>
+        <ul>
+          <li>BERT uses WordPiece tokenization.</li>
+          <li>It converts text into smaller tokens.</li>
+          <li>Special tokens [CLS] and [SEP] are added: <code>[CLS] The movie was excellent [SEP]</code></li>
+          <li><code>[CLS]</code> represents the complete sentence for classification.</li>
+          <li><code>[SEP]</code> marks the end of the input sequence.</li>
+        </ul>
+        <p><strong>Step 3: Contextual Embeddings:</strong></p>
+        <ul>
+          <li>Tokens are converted into numerical embeddings.</li>
+          <li>BERT uses Transformer encoder layers and self-attention.</li>
+          <li>It understands the meaning of each word based on surrounding words.</li>
+          <li>The final contextual representation of [CLS] is commonly used for classification. For example, the word "excellent" indicates positive sentiment in this sentence.</li>
+        </ul>
+        <p><strong>Step 4: Classification:</strong></p>
+        <ul>
+          <li>The [CLS] representation is passed to a classification layer.</li>
+          <li>A Dense layer and Softmax function calculate probabilities for sentiment classes:</li>
+        </ul>
+        <table>
+          <thead>
+            <tr><th>Sentiment</th><th>Probability</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Positive</td><td>0.95</td></tr>
+            <tr><td>Negative</td><td>0.02</td></tr>
+            <tr><td>Neutral</td><td>0.03</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Step 5: Prediction:</strong> The model selects the class with the highest probability. Output: <strong>Positive Sentiment</strong>.</p>
+
+        <h3>3. Python Example using BERT</h3>
+        <pre><code>from transformers import pipeline
+
+# Load pre-trained BERT sentiment model
+classifier = pipeline("sentiment-analysis", model="nlptown/bert-base-multilingual-uncased-sentiment")
+
+# Input sentence
+text = "The movie was excellent"
+
+# Predict sentiment
+result = classifier(text)
+print(result)</code></pre>
+        <div class="admonition">
+          <div class="admonition-title">Note</div>
+          <p>This particular model predicts 1–5 star ratings rather than directly outputting Positive, Negative and Neutral labels.</p>
+        </div>
+
+        <h3>4. Advantages of BERT</h3>
+        <ol>
+          <li>Understands context in both directions.</li>
+          <li>Captures relationships between words.</li>
+          <li>Provides better contextual understanding than simple bag-of-words methods.</li>
+          <li>Can be fine-tuned for sentiment classification.</li>
+          <li>Supports multiple NLP applications.</li>
+        </ol>
+
+        <h3>5. Conclusion</h3>
+        <p>BERT performs sentiment analysis by tokenizing input text, generating contextual embeddings using Transformer encoders, and passing the sentence representation to a classification layer to predict sentiment.</p>
+      </section>
+
+      <hr>
+
+      <!-- Reference Code: Section B & C -->
+      <section id="reference-code">
+        <h2>Section B & C Code Reference — MQP & Sept 2026</h2>
+
+        <h3>2. Replace any multiple spaces into single space</h3>
+        <p><strong>Details:</strong> In Data in Columns of X , Remove Multiple Spaces, Line Breaks, Tabs etc to Single space from text column.</p>
+        <pre><code>import re
+def replace_multiple_spaces(text):
+    return re.sub(r'\s+', ' ', str(text)).strip()
+df[X] = df[X].apply(replace_multiple_spaces)</code></pre>
+
+        <h3>3. Remove all digits from text</h3>
+        <p><strong>Details:</strong> Remove all Numbers, Decimals from text column.</p>
+        <pre><code>def remove_digits(text):
+    return re.sub(r'[0-9]+', '', text)
+df[X] = df[X].apply(remove_digits)</code></pre>
+
+        <h3>4. Remove all punctuations from text</h3>
+        <p><strong>Details:</strong> Remove all special Chars from text column.</p>
+        <pre><code>import string
+def remove_punctuations(text):
+    return text.translate(str.maketrans('', '', string.punctuation))
+df[X] = df[X].apply(remove_punctuations)</code></pre>
+        <div class="admonition">
+          <div class="admonition-title">Note</div>
+          <p>Should remove Multispace after Digit & Punctuation removal as they leave empty spaces.</p>
+        </div>
+
+        <h3>X. Removal All Stop Words</h3>
+        <p><strong>Details:</strong> Remove stopwords (e.g. "is", "the", "and") from the tokenized text.<br>
+        <em>NOTE: Not in MQP, asked in Sept 2026.</em></p>
+        <pre><code>from nltk.corpus import stopwords
+nltk.download('stopwords', quiet=True)
+stop_words = set(stopwords.words('english'))
+def remove_stopwords(text):
+    return ' '.join([word for word in text.split() if word.lower() not in stop_words])
+df['cleaned_text'] = df['cleaned_text'].apply(remove_stopwords)</code></pre>
+
+        <h3>5. Perform stemming on text column</h3>
+        <p><strong>Details:</strong> Convert all texts to lowercase or common case and Remove all suffixes such as ing and ed etc in winning to win and hacked to hack , etc.</p>
+        <pre><code>from nltk.stem import PorterStemmer
+ps = PorterStemmer()
+def stem_text(text):
+    return ' '.join([ps.stem(word) for word in text.split()])
+df[X] = df[X].apply(stem_text)</code></pre>
+        <div class="admonition">
+          <div class="admonition-title">Note</div>
+          <p>Perform any Preprocessing only on X, not on y.</p>
+        </div>
+
+        <h3>2. Vectorize text by word2vec</h3>
+
+        <h4>6. Tokenize the data (X)</h4>
+        <p><strong>Details:</strong> Convert Texts Paragraphs to list of words (Tokens).</p>
+        <pre><code>from nltk.tokenize import RegexpTokenizer
+regex_tokenizer = RegexpTokenizer(r'\w+')
+token_list = [regex_tokenizer.tokenize(doc) for doc in df[X]]</code></pre>
+
+        <h4>7. Vectorize cleaned text by building a Skip-Gram Word2Vec model</h4>
+        <p><strong>Details:</strong> Build & Train Skip-Gram Word2Vec Model. Use sg = 1 (1 = Skip-Gram).</p>
+        <pre><code>import gensim # Make sure its Gensim version 4.x
+sg_model = gensim.models.Word2Vec(sentences=token_list, vector_size=100, window=5,
+min_count=2, sg=1, negative=10, workers=4, epochs=15, seed=42)
+vocab_count_sg = len(sg_model.wv.key_to_index)
+print(f"Skip-Gram model trained successfully. Vocabulary size: {vocab_count_sg}")</code></pre>
+
+        <h4>8. Vectorize cleaned text by building a CBOW Word2Vec model</h4>
+        <p><strong>Details:</strong> Build & Train CBOW Word2Vec Model. Use sg = 0 (0 = CBOW).</p>
+        <pre><code>cbow_model = gensim.models.Word2Vec(sentences=token_list, vector_size=100,
+window=5, min_count=2, sg=0, negative=10, workers=4, epochs=15, seed=42)
+vocab_count_cbow = len(cbow_model.wv.key_to_index)
+print(f"CBOW model trained successfully. Vocabulary size: {vocab_count_cbow}")</code></pre>
+        <div class="admonition">
+          <div class="admonition-title">Note</div>
+          <p>Q - 6. & 7. is exactly same with only sg value changes. If sg=0 its CBOW, if sg=1 its Skip-Gram.</p>
+        </div>
+
+        <h4>9. Use trained Skip-Gram Word2Vec model to fetch the top 5 most similar word for the word 'covid'</h4>
+        <p><strong>Details:</strong> Fetch top 5 most similar words to 'covid' using Skip-Gram model.</p>
+        <pre><code>word = "covid"
+topn = 5
+sg_similar = sg_model.wv.most_similar(word, topn=topn)
+for rank, (word, score) in enumerate(sg_similar, 1):
+    print(f" {rank}. {word:<20s} (cosine similarity: {score:.4f})")</code></pre>
+
+        <h4>10. Use the trained CBOW Word2Vec model to fetch the top 5 most similar word for the word 'covid'</h4>
+        <p><strong>Details:</strong> Fetch top 5 most similar words to 'covid' using CBOW model.</p>
+        <pre><code>word = "covid"
+topn = 5
+cbow_similar = cbow_model.wv.most_similar(word, topn=topn)
+for rank, (word, score) in enumerate(cbow_similar, 1):
+    print(f" {rank}. {word:<20s} (cosine similarity: {score:.4f})")</code></pre>
+        <div class="admonition">
+          <div class="admonition-title">Note</div>
+          <p>Q - 9 & 10 is exactly same with only model name is different.</p>
+        </div>
+
+        <h3>3. Text to Numbers</h3>
+
+        <h4>11. Convert Textual output into numerical using CountVectorizer</h4>
+        <pre><code>from sklearn.feature_extraction.text import CountVectorizer
+count_vectorizer = CountVectorizer(analyzer='word', ngram_range=(1, 1))
+X_count = count_vectorizer.fit_transform(df[X])
+count_features = count_vectorizer.get_feature_names_out()
+print("CountVectorizer Output Shape (Documents x Vocabulary):", X_count.shape)
+print("Sample vocabulary terms:", count_features[:15])</code></pre>
+
+        <h4>12. Convert Textual output into numerical using TfidfVectorizer</h4>
+        <pre><code>from sklearn.feature_extraction.text import TfidfVectorizer
+tfidf_vectorizer = TfidfVectorizer(analyzer='word', ngram_range=(1, 1))
+X_tfidf = tfidf_vectorizer.fit_transform(df[X])
+tfidf_features = tfidf_vectorizer.get_feature_names_out()
+print("TfidfVectorizer Output Shape (Documents x Vocabulary):", X_tfidf.shape)
+print("Number of non-zero entries in Document 0:", X_tfidf[0].nnz)</code></pre>
+        <div class="admonition">
+          <div class="admonition-title">Note</div>
+          <p>Q - 11 & 12 is almost same. Except the vectorizer Name.</p>
+        </div>
+
+        <h3>4. Models — LSTM - 1</h3>
+        <p>Build LSTM multiclass text classification model on the cleaned dataset using Keras libraries. You can use the vectorized data of word2vec (Skip-Gram) embedding.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Marks Split — Requirement</th>
+              <th>Marks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Tokenise → Vectorize (use skipgram of previous stage) → Model definition → Training</td><td>11 marks</td></tr>
+            <tr><td>Comments written on steps</td><td>4 marks</td></tr>
+            <tr><td>Print model summary and accuracy score</td><td>3 marks</td></tr>
+          </tbody>
+        </table>
+
+        <pre><code># 0. Imports
+from keras.preprocessing.text import Tokenizer
+from keras.utils import to_categorical
+from keras.preprocessing.sequence import pad_sequences
+from sklearn.preprocessing import LabelEncoder
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Input, Embedding, SpatialDropout1D, LSTM, Dense
+from tensorflow.keras.callbacks import EarlyStopping
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, classification_report
+
+# 1. Tokenization
+keras_tokenizer = Tokenizer(oov_token='OOV')
+keras_tokenizer.fit_on_texts(df[X])
+sequences = keras_tokenizer.texts_to_sequences(df[X])
+
+# 2. Sequence Padding
+vocab_size = len(keras_tokenizer.word_index) + 1
+max_len = max(len(seq) for seq in sequences)
+X_padded = pad_sequences(sequences, maxlen=max_len, padding='pre')
+print(f"Vocabulary Size: {vocab_size}")
+print(f"Maximum Sequence Length: {max_len}")
+print(f"Padded Sequence Matrix Shape: {X_padded.shape}")
+
+# 3. label Encoding
+label_encoder = LabelEncoder()
+y_int = label_encoder.fit_transform(df['sentiment'])
+num_classes = len(label_encoder.classes_)
+y_onehot = to_categorical(y_int, num_classes=num_classes)
+
+# 4. test-train split
+X_train, X_test, y_train, y_test = train_test_split(X_padded, y_onehot,
+test_size=0.2, random_state=42, stratify=y_int)
+print("Classes:", list(label_encoder.classes_))
+print(f"X_train shape: {X_train.shape}, y_train shape: {y_train.shape}")
+print(f"X_test shape: {X_test.shape}, y_test shape: {y_test.shape}")
+
+# 5. Vectorization
+embedding_dim = sg_model.wv.vector_size
+embedding_matrix = np.zeros((vocab_size, embedding_dim), dtype='float32')
+matched_words = 0
+for word, idx in keras_tokenizer.word_index.items():
+    if word in sg_model.wv:
+        embedding_matrix[idx] = sg_model.wv[word]
+        matched_words += 1
+print(f"Embedding Matrix Shape: {embedding_matrix.shape}")
+print(f"Words matched in Skip-Gram vocabulary: {matched_words} / {len(keras_tokenizer.word_index)}")
+
+# 6. Model - LSTM
+lstm_model = Sequential([
+    Input(shape=(max_len,)),
+    Embedding(input_dim=vocab_size, output_dim=embedding_dim, weights=[embedding_matrix], trainable=True),
+    SpatialDropout1D(0.3),
+    LSTM(128, dropout=0.2),
+    Dense(num_classes, activation='softmax')
+])
+lstm_model.compile(loss='categorical_crossentropy', optimizer='adam', metrics=['accuracy'])
+lstm_model.summary()
+
+# 7. Train the Model
+history = lstm_model.fit(X_train, y_train, epochs=10, batch_size=64, validation_data=(X_test, y_test))
+
+# 8. Evaluate Model
+test_loss, test_accuracy = lstm_model.evaluate(X_test, y_test, verbose=0)
+print(f"Test Loss: {test_loss:.4f}")
+print(f"Test Accuracy (Keras evaluate): {test_accuracy:.4f}")
+y_pred_probs = lstm_model.predict(X_test, verbose=0)
+y_pred_classes = np.argmax(y_pred_probs, axis=1)
+y_true_classes = np.argmax(y_test, axis=1)
+print(f"Test Accuracy (sklearn accuracy_score): {accuracy_score(y_true_classes, y_pred_classes):.4f}")
+print("\nClassification Report:\n")
+print(classification_report(y_true_classes, y_pred_classes, target_names=label_encoder.classes_))</code></pre>
+
+        <h3>5. Models — ML Model - 2: Traditional Machine Learning Classifiers using TF-IDF (20 Marks)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Part</th>
+              <th>Task Description</th>
+              <th>Marks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>i.</td>
+              <td>Split the TF-IDF features and labels into train and test sets ( 80:20 ), using stratified sampling on sentiment</td>
+              <td>3 marks</td>
+            </tr>
+            <tr>
+              <td>ii.</td>
+              <td>Train a Logistic Regression and a DecisionTreeClassifier on the same TF-IDF features and report its accuracy on the test set</td>
+              <td>12 marks</td>
+            </tr>
+            <tr>
+              <td>iii.</td>
+              <td>Compare the two models using Accuracy, Precision, Recall, F1-score (via classification_report ) and a confusion matrix. State, with justification, which model performs better on this dataset</td>
+              <td>5 marks</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <pre><code># 1. Train Test Split
+X_train_tfidf, X_test_tfidf, y_train_tfidf, y_test_tfidf = train_test_split(
+    X_tfidf, y_int, test_size=0.2, random_state=42, stratify=y_int
+)
+print(f"X_train_tfidf shape: {X_train_tfidf.shape}")
+print(f"X_test_tfidf shape: {X_test_tfidf.shape}")
+
+# 2. Logistic Regression
+from sklearn.linear_model import LogisticRegression
+lr_model = LogisticRegression(max_iter=1000, random_state=42)
+lr_model.fit(X_train_tfidf, y_train_tfidf)
+lr_preds = lr_model.predict(X_test_tfidf)
+lr_accuracy = accuracy_score(y_test_tfidf, lr_preds)
+print(f"Logistic Regression Accuracy: {lr_accuracy:.4f}")
+print("LOGISTIC REGRESSION - CLASSIFICATION REPORT")
+print(classification_report(y_test_tfidf, lr_preds, target_names=label_encoder.classes_))
+
+# 3. Decision tree
+from sklearn.tree import DecisionTreeClassifier
+dt_model = DecisionTreeClassifier(random_state=42)
+dt_model.fit(X_train_tfidf, y_train_tfidf)
+dt_preds = dt_model.predict(X_test_tfidf)
+dt_accuracy = accuracy_score(y_test_tfidf, dt_preds)
+print(f"Decision Tree Accuracy: {dt_accuracy:.4f}")
+print("DECISION TREE - CLASSIFICATION REPORT")
+print(classification_report(y_test_tfidf, dt_preds, target_names=label_encoder.classes_))
+
+# 4. Compare Models
+fig, axes = plt.subplots(1, 2, figsize=(16, 6))
+sns.heatmap(confusion_matrix(y_test_tfidf, lr_preds), annot=True, fmt='d',
+cmap='Blues', xticklabels=label_encoder.classes_,
+yticklabels=label_encoder.classes_, ax=axes[0])
+axes[0].set_title('Logistic Regression Confusion Matrix')
+axes[0].set_ylabel('True Label')
+axes[0].set_xlabel('Predicted Label')
+
+sns.heatmap(confusion_matrix(y_test_tfidf, dt_preds), annot=True, fmt='d',
+cmap='Greens', xticklabels=label_encoder.classes_,
+yticklabels=label_encoder.classes_, ax=axes[1])
+axes[1].set_title('Decision Tree Confusion Matrix')
+axes[1].set_ylabel('True Label')
+axes[1].set_xlabel('Predicted Label')
+plt.tight_layout()
+plt.show()</code></pre>
+      </section>
+
+    </main>
   </div>
-</section>
-<div class="layout">
-  <aside class="sidebar" id="contents">
-    <h3>On this page</h3>
-    <a href="#source">Original Gist content</a>
-    <a href="#source">gistfile1.txt</a>
-    <a href="#source">gistfile2.txt</a>
-    <a href="#source">gistfile3.txt</a>
-    <a href="#source">gistfile4.txt</a>
-    <a href="#source">gistfile5.txt</a>
-  </aside>
-  <main>
-    <div class="notice"><strong>Content integrity:</strong> The source is embedded directly from the original Gist so its code, wording, file sequence, and internal layout are not rewritten. An internet connection is required to load the embedded source.</div>
-    <section class="gist-shell" id="source">
-      <div class="gist-head">
-        <strong>7026553e41002cb2e15f50dff5d473e5</strong>
-        <a href="https://gist.github.com/kunalsmile/7026553e41002cb2e15f50dff5d473e5" target="_blank" rel="noopener">Open original Gist ↗</a>
-      </div>
-      <script src="https://gist.github.com/kunalsmile/7026553e41002cb2e15f50dff5d473e5.js"></script>
-      <noscript><div class="gist-fallback">Enable JavaScript to display the original Gist content, or open the <a href="https://gist.github.com/kunalsmile/7026553e41002cb2e15f50dff5d473e5">source Gist</a>.</div></noscript>
-    </section>
-  </main>
-</div>
-<footer>Documentation-style presentation inspired by scikit-learn · Original source content remains hosted by GitHub Gist.</footer>
+
 </body>
 </html>
