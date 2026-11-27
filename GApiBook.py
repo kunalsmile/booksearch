@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import requests
 import streamlit as st
 
@@ -9,6 +11,22 @@ st.set_page_config(
     page_title="Book Search",
     page_icon="book",
 )
+
+page = st.sidebar.selectbox("Page", ["Book Search", "NLP Reference"])
+
+if page == "NLP Reference":
+    reference_path = Path(__file__).resolve().parent / "nlp_sklearn_style_reference.html"
+    try:
+        reference_html = reference_path.read_text(encoding="utf-8")
+    except OSError as error:
+        st.error(f"Unable to read the NLP reference at {reference_path}: {error}")
+        st.stop()
+
+    st.title("NLP Practical & Theory Reference")
+    st.components.v1.html(reference_html, height=900, scrolling=True)
+    st.stop()
+
+
 @st.cache_data(ttl=86400)  # Cache expires every 24 hours
 def get_data():
     return None
