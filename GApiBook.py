@@ -22,7 +22,7 @@ if page == "NLP Reference":
         st.error(f"Unable to read the NLP reference at {reference_path}: {error}")
         st.stop()
 
-    st.title("NLP Practical & Theory Reference")
+    st.title("sklearn")
     st.components.v1.html(reference_html, height=900, scrolling=True)
     st.stop()
 
