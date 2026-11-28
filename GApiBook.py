@@ -12,17 +12,23 @@ st.set_page_config(
     page_icon="book",
 )
 
-page = st.sidebar.selectbox("Page", ["Book Search", "NLP Reference"])
+page = st.sidebar.selectbox("Page", ["Book Search", "NLP Reference", "NLP1"])
 
-if page == "NLP Reference":
-    reference_path = Path(__file__).resolve().parent / "nlp_sklearn_style_reference.html"
+reference_files = {
+    "NLP Reference": ("nlp_sklearn_style_reference.html", "NLP Practical & Theory Reference"),
+    "NLP1": ("NLP1.html", "NLP1"),
+}
+
+if page in reference_files:
+    filename, title = reference_files[page]
+    reference_path = Path(__file__).resolve().parent / filename
     try:
         reference_html = reference_path.read_text(encoding="utf-8")
     except OSError as error:
-        st.error(f"Unable to read the NLP reference at {reference_path}: {error}")
+        st.error(f"Unable to read the selected page at {reference_path}: {error}")
         st.stop()
 
-    st.title("sklearn")
+    st.title(title)
     st.components.v1.html(reference_html, height=900, scrolling=True)
     st.stop()
 
